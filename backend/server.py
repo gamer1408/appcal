@@ -259,6 +259,9 @@ async def create_user(user: UserProfile):
         
         await users_collection.insert_one(user_dict)
         
+        # Remove MongoDB _id field before returning
+        user_dict.pop("_id", None)
+        
         return {
             "message": "User profile created successfully",
             "user": user_dict
