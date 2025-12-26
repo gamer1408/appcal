@@ -347,6 +347,9 @@ async def analyze_food(request: FoodAnalysisRequest):
         scan_dict = scan.dict()
         await scans_collection.insert_one(scan_dict)
         
+        # Remove MongoDB _id field
+        scan_dict.pop("_id", None)
+        
         return {
             "message": "Food analyzed successfully",
             "scan_id": scan.scan_id,
