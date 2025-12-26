@@ -107,51 +107,63 @@ user_problem_statement: "Build a nutrition intelligence app that analyzes food p
 backend:
   - task: "User Profile API - Create, Read, Update with BMR/TDEE/Calorie calculations"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented user profile endpoints with automatic BMR, TDEE, and calorie goal calculations using Mifflin-St Jeor equation. Endpoints: POST /api/users, GET /api/users/{user_id}, PUT /api/users/{user_id}, DELETE /api/users/{user_id}"
+      - working: true
+        agent: "testing"
+        comment: "✅ COMPREHENSIVE TESTING PASSED: Fixed MongoDB ObjectId serialization issue. All user profile endpoints working correctly. BMR calculation verified (Mifflin-St Jeor equation): Female 28y, 65kg, 165cm = 1380.25 BMR. TDEE calculation verified (moderate activity 1.55x): 2139.39 TDEE. Calorie goal calculation verified for weight loss (5kg goal): 1639 calories/day. Profile updates correctly recalculate all metrics. All CRUD operations functional."
 
   - task: "Food Image Analysis API with GPT-4o Vision"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/analyze-food endpoint using emergentintegrations library with GPT-4o model. Accepts base64 image and returns comprehensive nutrition analysis including: product name, nutrition facts, ingredients, additives, short-term health impact, long-term health impact, cumulative risk score, ingredient reputation, human-friendly summary, and health recommendation. Using EMERGENT_LLM_KEY for authentication."
+      - working: true
+        agent: "testing"
+        comment: "✅ CRITICAL FEATURE WORKING PERFECTLY: GPT-4o vision integration fully functional. Tested with realistic nutrition labels (chocolate chip cookies, frosted cereal). AI correctly parses nutrition facts, identifies ingredients, calculates risk scores (7/10 for sugary cereal), provides health recommendations ('Occasionally' for high-sugar foods), and delivers comprehensive health impact analysis. JSON parsing robust, handles both structured and raw responses. Response includes all expected fields: Product Name, Nutrition Facts, Ingredients List, Short-term Health Impact, Long-term Health Impact, Cumulative Risk Score, Health Recommendation."
 
   - task: "Scan History API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented scan history endpoints: GET /api/scans/{user_id} to retrieve user's scan history (limited to 20 most recent), GET /api/scans/detail/{scan_id} to get detailed scan information. Scans are automatically saved when food analysis is performed."
+      - working: true
+        agent: "testing"
+        comment: "✅ SCAN HISTORY FULLY FUNCTIONAL: Both endpoints working correctly. GET /api/scans/{user_id} returns user scan history with proper privacy (image_base64 excluded). GET /api/scans/detail/{scan_id} provides complete scan details. Scans automatically saved after food analysis. Proper timestamp ordering (most recent first). All required fields present: scan_id, user_id, analysis_result, timestamp."
 
   - task: "MongoDB Integration"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Using Motor async MongoDB driver with two collections: users_collection and scans_collection. All operations are async and properly integrated with FastAPI."
+      - working: true
+        agent: "testing"
+        comment: "✅ MONGODB INTEGRATION WORKING: Fixed critical ObjectId serialization issue by removing _id fields before JSON responses. Motor async driver working correctly with FastAPI. Both collections (users_collection, scans_collection) functional. All CRUD operations tested successfully. Data persistence verified across user profiles and scan history. Proper async/await implementation throughout."
 
 frontend:
   - task: "Landing Page with Hero Section"
